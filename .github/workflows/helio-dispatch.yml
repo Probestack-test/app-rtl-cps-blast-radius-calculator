@@ -1,0 +1,42 @@
+name: helio-dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        required: true
+        default: DEV
+      run_id:
+        required: true
+      pipeline_id:
+        required: true
+      project_id:
+        required: true
+      application:
+        required: true
+      stages_json:
+        required: true
+      runner_labels:
+        required: false
+        default: self-hosted,linux,DEV
+      platform_api:
+        required: true
+      commit_sha:
+        required: false
+        default: ""
+      runner_id:
+        required: false
+        default: ""
+  repository_dispatch:
+    types: [helio-dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probestack dispatch received
+        run: |
+          echo "Probestack run ${{ inputs.run_id || github.event.client_payload.run_id }}"
+          echo "Pipeline ${{ inputs.pipeline_id || github.event.client_payload.pipeline_id }}"
